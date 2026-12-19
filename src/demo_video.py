@@ -50,8 +50,7 @@ def annotate(frame, result, names, title=None) -> None:
             color = CLASS_COLORS.get(int(c), (200, 200, 200))
             cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
             label = f"{names[int(c)]} {p:.2f}"
-            if tid is not None:
-                label = f"#{int(tid)} " + label
+            
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
             y_top = max(y1 - th - 6, 0)
             cv2.rectangle(

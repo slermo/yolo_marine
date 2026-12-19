@@ -1,22 +1,17 @@
 # YOLO Marine — Detection of Underwater Organisms
 
-This repository contains the experiments from a master's thesis on balancing detection accuracy, inference latency and generalization across underwater environments.
+This repository contains the experiments on balancing detection accuracy, inference latency and generalization across underwater environments.
 
-The study compared four detectors and three levels of data augmentation on [The Brackish Dataset (AAU)](https://www.kaggle.com/datasets/aalborguniversity/brackish-dataset/). It then tested whether pretraining on Brackish improved detection after fine-tuning on **DUO**, a different underwater dataset.
+The study compared four detectors and three levels of data augmentation on [The Brackish Dataset](https://www.kaggle.com/datasets/aalborguniversity/brackish-dataset/).
 
 ## Key findings
 
-- **Detector choice.** YOLOv8s, YOLO26s, YOLO26l and RT-DETR-L classified objects similarly well on Brackish, but inference latency varied by **3.8×**. The thesis reports **7.4 ms per image** for YOLOv8s and **28.1 ms** for RT-DETR-L. It recommends YOLOv8s for real-time use on limited hardware and YOLO26l when detection quality takes priority over latency.
+- **Detector choice.** YOLOv8s, YOLO26s, YOLO26l and RT-DETR-L classified objects similarly well on Brackish, but inference latency varied by **3.8×**. I recommend YOLOv8s for real-time use on limited hardware and YOLO26l when detection quality takes priority over latency.
 - **Training on Brackish.** YOLOv8s localized objects most accurately with **weak augmentation**. Increasing augmentation strength reduced mAP@50–95 at each step, while precision and recall changed little.
 - **Transfer from Brackish to DUO.** After fine-tuning on DUO, YOLOv8s achieved the highest test mAP@50–95 with **COCO initialization** (0.6743). Among the two models pretrained on Brackish, strong augmentation during pretraining transferred better than weak augmentation (0.6574 vs. 0.6525).
 
 ![YOLOv8s validation curves on Brackish: weak augmentation yields the highest mAP@50–95, while precision and recall converge to similar values across all three settings.](output/aug_overview.png)
 
-*YOLOv8s validation metrics over 30 epochs on Brackish. Blue, orange and red show weak, medium and strong augmentation, respectively. [View the full-size chart](output/aug_overview.png).*
-
-**Experiment notebooks:** [Brackish detector comparison](notebooks/compare_models.ipynb) · [YOLOv8s transfer to DUO](notebooks/compare_duo_transfer.ipynb)
-
-The detector comparison notebook shows a separate benchmark run, so its timings differ from those reported in the thesis.
 
 ## Dataset: Brackish
 
